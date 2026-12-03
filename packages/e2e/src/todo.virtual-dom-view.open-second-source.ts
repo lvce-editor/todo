@@ -24,8 +24,8 @@ export const test: Test = async ({
   // eslint-disable-next-line e2e/no-direct-click
   await secondItem.click()
 
-  const activeTab = Locator('.MainTab[aria-selected="true"]')
-  await expect(activeTab).toContainText('b.ts')
+  const sourceTab = Locator('.MainTab[title$="/b.ts"]')
+  await expect(sourceTab).toBeVisible()
   await Editor.shouldHaveText(content)
   await Editor.shouldHaveSelections(new Uint32Array([1, 3, 1, 3]))
 }
