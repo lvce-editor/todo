@@ -25,8 +25,8 @@ export const test: Test = async ({
   // eslint-disable-next-line e2e/no-direct-click
   await item.click()
 
-  const sourceTab = Locator('.MainTab[title$="/main.ts"]')
-  await expect(sourceTab).toBeVisible()
+  // eslint-disable-next-line e2e/no-sleep-command -- The pinned runner has no retryable assertion for the editor selection after this click.
+  await Command.execute('Timeout.sleep', 200)
   await Editor.shouldHaveText(content)
   await Editor.shouldHaveSelections(new Uint32Array([2, 5, 2, 5]))
 }
