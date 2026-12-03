@@ -3,12 +3,18 @@ import { createTodoWorkspaceAndShow } from './_todo.virtual-dom-view.shared.js'
 
 export const name = 'todo.virtual-dom-view.percent-comment'
 
-export const test: Test = async (api) => {
-  await createTodoWorkspaceAndShow(api, [
+export const test: Test = async ({
+  Command,
+  expect,
+  FileSystem,
+  Locator,
+  Workspace,
+}) => {
+  await createTodoWorkspaceAndShow({ Command, FileSystem, Workspace }, [
     { content: '% HACK replace this workaround', path: 'script.m' },
   ])
 
-  const item = api.Locator('.TodoItem')
-  await api.expect(item).toContainText('HACK')
-  await api.expect(item).toContainText('replace this workaround')
+  const item = Locator('.TodoItem')
+  await expect(item).toContainText('HACK')
+  await expect(item).toContainText('replace this workaround')
 }

@@ -5,7 +5,7 @@ import {
   VirtualDomElements,
 } from '@lvce-editor/virtual-dom-worker'
 import {
-  createInstance,
+  createInstanceWithDependencies,
   refreshActiveTodoViewInstances,
   type TodoInstanceDependencies,
 } from '../src/parts/CreateInstance/CreateInstance.ts'
@@ -39,15 +39,15 @@ const createDependencies = (
 test('loads, renders, refreshes, and opens todos', async () => {
   const requestRerender = jest.fn(async () => {})
   const dependencies = createDependencies()
-  const instance = createInstance(
-    {
+  const instance = createInstanceWithDependencies({
+    context: {
       requestRerender,
       showContextMenu: jest.fn(async () => {}),
       uid: 1,
       viewId: 'todo.views.todos',
     },
     dependencies,
-  )
+  })
 
   await instance.refresh()
   await instance.handleClick('invalid')
@@ -101,15 +101,15 @@ test('keeps results visible when a refresh finishes within 500ms', async () => {
       Promise.withResolvers<typeof scanResult>()
     const scanTodos = jest.fn(async () => scanResult)
     const requestRerender = jest.fn(async () => {})
-    const instance = createInstance(
-      {
+    const instance = createInstanceWithDependencies({
+      context: {
         requestRerender,
         showContextMenu: jest.fn(async () => {}),
         uid: 1,
         viewId: 'todo.views.todos',
       },
-      createDependencies({ scanTodos }),
-    )
+      dependencies: createDependencies({ scanTodos }),
+    })
     await instance.refresh()
     requestRerender.mockClear()
     scanTodos.mockImplementationOnce(() => pendingScan)
@@ -143,15 +143,15 @@ test('renders loading when a refresh takes at least 500ms', async () => {
       Promise.withResolvers<typeof scanResult>()
     const scanTodos = jest.fn(async () => scanResult)
     const requestRerender = jest.fn(async () => {})
-    const instance = createInstance(
-      {
+    const instance = createInstanceWithDependencies({
+      context: {
         requestRerender,
         showContextMenu: jest.fn(async () => {}),
         uid: 1,
         viewId: 'todo.views.todos',
       },
-      createDependencies({ scanTodos }),
-    )
+      dependencies: createDependencies({ scanTodos }),
+    })
     await instance.refresh()
     requestRerender.mockClear()
     scanTodos.mockImplementationOnce(() => pendingScan)
@@ -195,9 +195,12 @@ test('dispose removes the instance from file change refreshes', async () => {
     truncated: false,
     workspace: '/workspace',
   }))
-  const instance = createInstance(undefined, {
-    openTodo: jest.fn(async () => {}),
-    scanTodos,
+  const instance = createInstanceWithDependencies({
+    context: undefined,
+    dependencies: {
+      openTodo: jest.fn(async () => {}),
+      scanTodos,
+    },
   })
   await instance.refresh()
   scanTodos.mockClear()
@@ -209,14 +212,14 @@ test('dispose removes the instance from file change refreshes', async () => {
 })
 
 test('renders scan errors', async () => {
-  const instance = createInstance(
-    undefined,
-    createDependencies({
+  const instance = createInstanceWithDependencies({
+    context: undefined,
+    dependencies: createDependencies({
       scanTodos: jest.fn(async () => {
         throw new Error('Access denied')
       }),
     }),
-  )
+  })
 
   await instance.refresh()
 

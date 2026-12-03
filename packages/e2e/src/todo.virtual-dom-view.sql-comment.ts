@@ -3,15 +3,21 @@ import { createTodoWorkspaceAndShow } from './_todo.virtual-dom-view.shared.js'
 
 export const name = 'todo.virtual-dom-view.sql-comment'
 
-export const test: Test = async (api) => {
-  await createTodoWorkspaceAndShow(api, [
+export const test: Test = async ({
+  Command,
+  expect,
+  FileSystem,
+  Locator,
+  Workspace,
+}) => {
+  await createTodoWorkspaceAndShow({ Command, FileSystem, Workspace }, [
     {
       content: 'SELECT 1 -- FIXME handle the empty row',
       path: 'query.sql',
     },
   ])
 
-  const item = api.Locator('.TodoItem')
-  await api.expect(item).toContainText('FIXME')
-  await api.expect(item).toContainText('handle the empty row')
+  const item = Locator('.TodoItem')
+  await expect(item).toContainText('FIXME')
+  await expect(item).toContainText('handle the empty row')
 }

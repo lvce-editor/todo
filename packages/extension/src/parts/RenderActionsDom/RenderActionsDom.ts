@@ -4,6 +4,7 @@ import {
   type VirtualDomNode,
   VirtualDomElements,
 } from '@lvce-editor/virtual-dom-worker'
+import { refreshTodos } from '../UiStrings/UiStrings.ts'
 
 const handleClick = 'handleClick'
 
@@ -20,7 +21,7 @@ const refreshButtonNode: VirtualDomNode = {
   'data-command': 'todo.refresh',
   name: 'refresh',
   onClick: handleClick,
-  title: 'Refresh Todos',
+  title: refreshTodos,
   type: VirtualDomElements.Button,
 }
 

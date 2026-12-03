@@ -7,6 +7,7 @@ import {
 import type { TodoViewState } from '../TodoViewState/TodoViewState.ts'
 import { renderMessage } from '../RenderMessage/RenderMessage.ts'
 import { renderTodo } from '../RenderTodo/RenderTodo.ts'
+import { summary } from '../UiStrings/UiStrings.ts'
 
 interface TodoContent {
   readonly childCount: number
@@ -56,9 +57,7 @@ export const renderTodoContent = (
     childCount: 2,
     dom: [
       todoSummaryNode,
-      text(
-        `${todos.length} ${todos.length === 1 ? 'todo' : 'todos'} in ${uniqueFiles} ${uniqueFiles === 1 ? 'file' : 'files'}.${suffix}`,
-      ),
+      text(summary(todos.length, uniqueFiles, suffix)),
       {
         'aria-label': 'Todo comments',
         childCount: todos.length,

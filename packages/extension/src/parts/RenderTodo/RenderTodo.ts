@@ -6,6 +6,7 @@ import {
 } from '@lvce-editor/virtual-dom-worker'
 import type { TodoItem } from '../TodoItem/TodoItem.ts'
 import { getTodoLabel } from '../GetTodoLabel/GetTodoLabel.ts'
+import { line } from '../UiStrings/UiStrings.ts'
 
 const handleClick = 'handleClick'
 
@@ -74,6 +75,6 @@ export const renderTodo = (
     todoPathNode,
     text(todo.path),
     todoLineNode,
-    text(`Line ${todo.line}`),
+    text(line(todo.line)),
   ]
 }

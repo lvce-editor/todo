@@ -3,15 +3,21 @@ import { createTodoWorkspaceAndShow } from './_todo.virtual-dom-view.shared.js'
 
 export const name = 'todo.virtual-dom-view.markdown-comment'
 
-export const test: Test = async (api) => {
-  await createTodoWorkspaceAndShow(api, [
+export const test: Test = async ({
+  Command,
+  expect,
+  FileSystem,
+  Locator,
+  Workspace,
+}) => {
+  await createTodoWorkspaceAndShow({ Command, FileSystem, Workspace }, [
     {
       content: '# Project\n<!-- TODO: improve the readme -->',
       path: 'README.md',
     },
   ])
 
-  const item = api.Locator('.TodoItem')
-  await api.expect(item).toContainText('improve the readme')
-  await api.expect(item).toContainText('Line 2')
+  const item = Locator('.TodoItem')
+  await expect(item).toContainText('improve the readme')
+  await expect(item).toContainText('Line 2')
 }
