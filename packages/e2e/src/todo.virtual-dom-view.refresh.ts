@@ -3,20 +3,28 @@ import { createTodoWorkspaceAndShow } from './_todo.virtual-dom-view.shared.js'
 
 export const name = 'todo.virtual-dom-view.refresh'
 
-export const test: Test = async (api) => {
-  const tmpDir = await createTodoWorkspaceAndShow(api, [
-    { content: '', path: 'main.ts' },
-  ])
-  await api
-    .expect(api.Locator('.TodoMessage'))
-    .toHaveText('No todo comments found.')
+export const test: Test = async ({
+  Command,
+  Editor,
+  expect,
+  FileSystem,
+  Locator,
+  Main,
+  Workspace,
+}) => {
+  const tmpDir = await createTodoWorkspaceAndShow(
+    { Command, FileSystem, Workspace },
+    [{ content: '', path: 'main.ts' }],
+  )
+  const todoMessage = Locator('.TodoMessage')
+  await expect(todoMessage).toHaveText('No todo comments found.')
 
-  await api.Main.openUri(`${tmpDir}/main.ts`)
-  await api.Editor.type('// TODO refreshed item')
-  await api.Main.save()
+  await Main.openUri(`${tmpDir}/main.ts`)
+  await Editor.type('// TODO refreshed item')
+  await Main.save()
 
-  const item = api.Locator('.TodoItem')
-  await api.expect(item).toBeVisible()
-  await api.expect(item).toContainText('refreshed item')
-  await api.expect(item).toContainText('Line 1')
+  const item = Locator('.TodoItem')
+  await expect(item).toBeVisible()
+  await expect(item).toContainText('refreshed item')
+  await expect(item).toContainText('Line 1')
 }

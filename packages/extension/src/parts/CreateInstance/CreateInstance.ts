@@ -40,10 +40,15 @@ export const refreshActiveTodoViewInstances = async (): Promise<void> => {
   )
 }
 
-export const createInstance = (
-  context?: ViewContext,
-  dependencies: Readonly<TodoInstanceDependencies> = defaultDependencies,
-): ActiveTodoViewInstance => {
+interface CreateInstanceOptions {
+  readonly context: ViewContext | undefined
+  readonly dependencies?: Readonly<TodoInstanceDependencies>
+}
+
+export const createInstanceWithDependencies = ({
+  context,
+  dependencies = defaultDependencies,
+}: Readonly<CreateInstanceOptions>): ActiveTodoViewInstance => {
   const state = createInitialState()
 
   const requestRerender = async (): Promise<void> => {
@@ -127,3 +132,6 @@ export const createInstance = (
   void refresh(false)
   return instance
 }
+
+export const createInstance = (context?: ViewContext): ActiveTodoViewInstance =>
+  createInstanceWithDependencies({ context })
