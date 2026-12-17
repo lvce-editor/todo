@@ -3,21 +3,10 @@ import { createTodoWorkspaceAndShow } from './_todo.virtual-dom-view.shared.js'
 
 export const name = 'todo.virtual-dom-view.sorted-by-line'
 
-export const test: Test = async ({
-  Command,
-  expect,
-  FileSystem,
-  Locator,
-  Workspace,
-}) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Workspace }) => {
   await createTodoWorkspaceAndShow({ Command, FileSystem, Workspace }, [
     {
-      content: [
-        'const first = 1',
-        '// TODO earlier task',
-        'const second = 2',
-        '// TODO later task',
-      ].join('\n'),
+      content: ['const first = 1', '// TODO earlier task', 'const second = 2', '// TODO later task'].join('\n'),
       path: 'main.ts',
     },
   ])

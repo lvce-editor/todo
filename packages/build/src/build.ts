@@ -18,18 +18,9 @@ fs.mkdirSync(path.join(root, 'dist'))
 fs.mkdirSync(path.join(root, 'dist', 'media'))
 
 fs.copyFileSync(join(root, 'README.md'), join(root, 'dist', 'README.md'))
-fs.copyFileSync(
-  join(extension, 'extension.json'),
-  join(root, 'dist', 'extension.json'),
-)
-fs.copyFileSync(
-  join(media, 'todo.css'),
-  join(root, 'dist', 'media', 'todo.css'),
-)
-fs.copyFileSync(
-  join(media, 'todo.svg'),
-  join(root, 'dist', 'media', 'todo.svg'),
-)
+fs.copyFileSync(join(extension, 'extension.json'), join(root, 'dist', 'extension.json'))
+fs.copyFileSync(join(media, 'todo.css'), join(root, 'dist', 'media', 'todo.css'))
+fs.copyFileSync(join(media, 'todo.svg'), join(root, 'dist', 'media', 'todo.svg'))
 
 const bundle = await rollup({
   input: join(extension, 'src', 'todoMain.ts'),

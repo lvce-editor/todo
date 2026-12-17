@@ -3,9 +3,7 @@ import { openTodo } from '../src/parts/OpenTodo/OpenTodo.ts'
 
 test('opens the source and moves the cursor to the todo', async () => {
   const openUri = jest.fn<(uri: string) => Promise<void>>().mockResolvedValue()
-  const setCursor = jest
-    .fn<(rowIndex: number, columnIndex: number) => Promise<void>>()
-    .mockResolvedValue()
+  const setCursor = jest.fn<(rowIndex: number, columnIndex: number) => Promise<void>>().mockResolvedValue()
 
   await openTodo(
     {

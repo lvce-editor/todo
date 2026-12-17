@@ -3,14 +3,7 @@ import { createTodoWorkspaceAndShow } from './_todo.virtual-dom-view.shared.js'
 
 export const name = 'todo.virtual-dom-view.open-second-source'
 
-export const test: Test = async ({
-  Command,
-  Editor,
-  expect,
-  FileSystem,
-  Locator,
-  Workspace,
-}) => {
+export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator, Workspace }) => {
   const content = 'const value = 1\n// TODO open the second file'
   await createTodoWorkspaceAndShow({ Command, FileSystem, Workspace }, [
     { content: '// TODO first file', path: 'a.ts' },

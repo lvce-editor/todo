@@ -1,10 +1,4 @@
-import {
-  activate as activateExtensionApi,
-  executeCommand,
-  registerCommand,
-  registerFileChangeHandler,
-  registerView,
-} from '@lvce-editor/api'
+import { activate as activateExtensionApi, executeCommand, registerCommand, registerFileChangeHandler, registerView } from '@lvce-editor/api'
 import { viewId } from '../Constants/Constants.ts'
 import { refreshActiveTodoViewInstances } from '../CreateInstance/CreateInstance.ts'
 import * as TodoView from '../TodoView/TodoView.ts'
@@ -29,9 +23,7 @@ const state = {
   activated: false,
 }
 
-export const activate = async (
-  dependencies: Readonly<MainDependencies> = defaultDependencies,
-): Promise<void> => {
+export const activate = async (dependencies: Readonly<MainDependencies> = defaultDependencies): Promise<void> => {
   const { activated } = state
   if (activated) {
     return

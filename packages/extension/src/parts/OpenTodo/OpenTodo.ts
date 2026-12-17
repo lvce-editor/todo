@@ -13,10 +13,7 @@ const defaultOpener: TodoOpener = {
   },
 }
 
-export const openTodo = async (
-  todo: Readonly<TodoItem>,
-  opener: Readonly<TodoOpener> = defaultOpener,
-): Promise<void> => {
+export const openTodo = async (todo: Readonly<TodoItem>, opener: Readonly<TodoOpener> = defaultOpener): Promise<void> => {
   await opener.openUri(todo.uri)
   await opener.setCursor(todo.line - 1, todo.column - 1)
 }

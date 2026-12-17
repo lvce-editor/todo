@@ -20,10 +20,7 @@ const readJson = async <T>(file: string): Promise<T> => {
   return JSON.parse(content) as T
 }
 
-const assertTodoExtensionEntry = (
-  entries: readonly Record<string, unknown>[],
-  file: string,
-): Record<string, unknown> => {
+const assertTodoExtensionEntry = (entries: readonly Record<string, unknown>[], file: string): Record<string, unknown> => {
   const entry = entries.find((entry) => entry.id === extensionId)
   if (!entry) {
     throw new Error(`Expected ${file} to include ${extensionId}`)
@@ -36,49 +33,27 @@ const assertStaticTodoExtension = async (commitHash: string): Promise<void> => {
   const extensionDir = path.join(commitDir, 'extensions', extensionId)
   const extensionJsonPath = path.join(extensionDir, 'extension.json')
   const extensionsJsonPath = path.join(commitDir, 'config', 'extensions.json')
-  const webExtensionsJsonPath = path.join(
-    commitDir,
-    'config',
-    'webExtensions.json',
-  )
+  const webExtensionsJsonPath = path.join(commitDir, 'config', 'webExtensions.json')
 
   await assertFileExists(extensionJsonPath)
 
-  const extensionJson =
-    await readJson<Record<string, unknown>>(extensionJsonPath)
+  const extensionJson = await readJson<Record<string, unknown>>(extensionJsonPath)
   if (typeof extensionJson.browser !== 'string' || !extensionJson.browser) {
     throw new Error(`Expected ${extensionJsonPath} to define a browser entry`)
   }
   await assertFileExists(path.join(extensionDir, extensionJson.browser))
 
-  const extensionsJson =
-    await readJson<readonly Record<string, unknown>[]>(extensionsJsonPath)
-  const extensionEntry = assertTodoExtensionEntry(
-    extensionsJson,
-    extensionsJsonPath,
-  )
+  const extensionsJson = await readJson<readonly Record<string, unknown>[]>(extensionsJsonPath)
+  const extensionEntry = assertTodoExtensionEntry(extensionsJson, extensionsJsonPath)
   const expectedPathSuffix = `/${commitHash}/extensions/${extensionId}`
-  if (
-    typeof extensionEntry.path !== 'string' ||
-    !extensionEntry.path.endsWith(expectedPathSuffix)
-  ) {
-    throw new Error(
-      `Expected ${extensionsJsonPath} path for ${extensionId} to end with ${expectedPathSuffix}, got ${extensionEntry.path}`,
-    )
+  if (typeof extensionEntry.path !== 'string' || !extensionEntry.path.endsWith(expectedPathSuffix)) {
+    throw new Error(`Expected ${extensionsJsonPath} path for ${extensionId} to end with ${expectedPathSuffix}, got ${extensionEntry.path}`)
   }
 
-  const webExtensionsJson = await readJson<readonly Record<string, unknown>[]>(
-    webExtensionsJsonPath,
-  )
+  const webExtensionsJson = await readJson<readonly Record<string, unknown>[]>(webExtensionsJsonPath)
   assertTodoExtensionEntry(webExtensionsJson, webExtensionsJsonPath)
 
-  const workerPath = path.join(
-    commitDir,
-    'packages',
-    'extension-management-worker',
-    'dist',
-    'extensionManagementWorkerMain.js',
-  )
+  const workerPath = path.join(commitDir, 'packages', 'extension-management-worker', 'dist', 'extensionManagementWorkerMain.js')
   const worker = await readFile(workerPath, 'utf8')
   const requiredRuntimeContext = [
     `return typeof assetDir !== 'string' || assetDir.length === 0;`,
@@ -87,21 +62,12 @@ const assertStaticTodoExtension = async (commitHash: string): Promise<void> => {
     `platform: Web`,
   ]
   if (requiredRuntimeContext.some((snippet) => !worker.includes(snippet))) {
-    throw new Error(
-      `Expected ${workerPath} to include static web runtime context resolution`,
-    )
+    throw new Error(`Expected ${workerPath} to include static web runtime context resolution`)
   }
 
-  const testDirectory = path.join(
-    commitDir,
-    'packages',
-    'extension-host-worker-tests',
-    'src',
-  )
+  const testDirectory = path.join(commitDir, 'packages', 'extension-host-worker-tests', 'src')
   const testFiles = await readdir(testDirectory)
-  await assertFileExists(
-    path.join(testDirectory, '_todo.virtual-dom-view.shared.js'),
-  )
+  await assertFileExists(path.join(testDirectory, '_todo.virtual-dom-view.shared.js'))
   for (const testFile of testFiles) {
     if (!testFile.endsWith('.js')) {
       continue
@@ -109,9 +75,7 @@ const assertStaticTodoExtension = async (commitHash: string): Promise<void> => {
     const testPath = path.join(testDirectory, testFile)
     const testContent = await readFile(testPath, 'utf8')
     if (typeScriptImportRegex.test(testContent)) {
-      throw new Error(
-        `Expected ${testPath} to reference emitted JavaScript modules`,
-      )
+      throw new Error(`Expected ${testPath} to reference emitted JavaScript modules`)
     }
   }
 }
@@ -139,10 +103,6 @@ const { commitHash } = await exportStatic({
   root,
 })
 
-await cp(
-  path.join(root, 'dist2'),
-  path.join(root, 'dist', commitHash, 'extensions', extensionId),
-  { recursive: true, force: true },
-)
+await cp(path.join(root, 'dist2'), path.join(root, 'dist', commitHash, 'extensions', extensionId), { recursive: true, force: true })
 
 await assertStaticTodoExtension(commitHash)

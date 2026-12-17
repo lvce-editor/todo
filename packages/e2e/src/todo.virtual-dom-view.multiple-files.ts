@@ -3,13 +3,7 @@ import { createTodoWorkspaceAndShow } from './_todo.virtual-dom-view.shared.js'
 
 export const name = 'todo.virtual-dom-view.multiple-files'
 
-export const test: Test = async ({
-  Command,
-  expect,
-  FileSystem,
-  Locator,
-  Workspace,
-}) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Workspace }) => {
   await createTodoWorkspaceAndShow({ Command, FileSystem, Workspace }, [
     { content: '# FIXME repair configuration', path: 'config.py' },
     { content: 'const value = 1\n// TODO add validation', path: 'src/main.ts' },

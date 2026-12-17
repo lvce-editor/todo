@@ -10,16 +10,14 @@ interface RunningExtension {
 const extensionId = 'builtin.todo'
 const viewId = 'todo.views.todos'
 
-export const test: Test = async ({ Command, expect, Locator }) => {
-  await Command.execute('ActivityBar.handleExtensionsChanged')
+export const test: Test = async ({ ActivityBar, Command, expect, Locator }) => {
+  await ActivityBar.handleExtensionsChanged()
 
   const item = Locator('.ActivityBarItem[title="Todo"]')
   await expect(item).toBeVisible()
   await expect(item).toHaveAttribute('aria-selected', 'false')
 
-  const runningBefore = (await Command.execute(
-    'ExtensionManagement.getRunningExtensions',
-  )) as readonly RunningExtension[]
+  const runningBefore = (await Command.execute('ExtensionManagement.getRunningExtensions')) as readonly RunningExtension[]
   if (runningBefore.some((extension) => extension.id === extensionId)) {
     throw new Error(`Expected ${extensionId} to be lazily activated`)
   }
@@ -29,9 +27,7 @@ export const test: Test = async ({ Command, expect, Locator }) => {
   await expect(item).toHaveAttribute('aria-selected', 'true')
   const message = Locator('.TodoMessage')
   await expect(message).toBeVisible()
-  const runningAfter = (await Command.execute(
-    'ExtensionManagement.getRunningExtensions',
-  )) as readonly RunningExtension[]
+  const runningAfter = (await Command.execute('ExtensionManagement.getRunningExtensions')) as readonly RunningExtension[]
   const extension = runningAfter.find((item) => item.id === extensionId)
   if (extension?.activationEvent !== `onView:${viewId}`) {
     throw new Error(`Expected ${extensionId} to be activated by ${viewId}`)

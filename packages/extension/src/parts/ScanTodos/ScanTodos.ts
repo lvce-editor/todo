@@ -1,9 +1,4 @@
-import {
-  getWorkspaceUri,
-  readDirWithFileTypes,
-  readFile,
-  type FileSystemDirent,
-} from '@lvce-editor/api'
+import { getWorkspaceUri, readDirWithFileTypes, readFile, type FileSystemDirent } from '@lvce-editor/api'
 import type { TodoItem } from '../TodoItem/TodoItem.ts'
 import {
   directoryType,
@@ -18,9 +13,7 @@ import { joinPath, joinRelativePath } from '../Path/Path.ts'
 
 export interface TodoScannerFileSystem {
   readonly getWorkspaceUri: () => Promise<string>
-  readonly readDirWithFileTypes: (
-    uri: string,
-  ) => Promise<readonly FileSystemDirent[]>
+  readonly readDirWithFileTypes: (uri: string) => Promise<readonly FileSystemDirent[]>
   readonly readFile: (uri: string) => Promise<string>
 }
 
@@ -87,21 +80,11 @@ const collectFiles = async (
   )
 }
 
-const compareTodos = (
-  left: Readonly<TodoItem>,
-  right: Readonly<TodoItem>,
-): number => {
-  return (
-    left.path.localeCompare(right.path) ||
-    left.line - right.line ||
-    left.column - right.column
-  )
+const compareTodos = (left: Readonly<TodoItem>, right: Readonly<TodoItem>): number => {
+  return left.path.localeCompare(right.path) || left.line - right.line || left.column - right.column
 }
 
-const scanFiles = async (
-  fileSystem: Readonly<TodoScannerFileSystem>,
-  files: readonly FileToScan[],
-): Promise<readonly TodoItem[]> => {
+const scanFiles = async (fileSystem: Readonly<TodoScannerFileSystem>, files: readonly FileToScan[]): Promise<readonly TodoItem[]> => {
   const todos: TodoItem[] = []
   let nextIndex = 0
   const scanNext = async (): Promise<void> => {
@@ -126,9 +109,7 @@ const scanFiles = async (
   return todos.toSorted(compareTodos)
 }
 
-export const scanTodos = async (
-  fileSystem: Readonly<TodoScannerFileSystem> = defaultFileSystem,
-): Promise<TodoScanResult> => {
+export const scanTodos = async (fileSystem: Readonly<TodoScannerFileSystem> = defaultFileSystem): Promise<TodoScanResult> => {
   const workspace = await fileSystem.getWorkspaceUri()
   if (!workspace) {
     return {

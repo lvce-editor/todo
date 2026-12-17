@@ -1,9 +1,4 @@
-import {
-  AriaRoles,
-  text,
-  VirtualDomElements,
-  type VirtualDomNode,
-} from '@lvce-editor/virtual-dom-worker'
+import { AriaRoles, text, VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import type { TodoViewState } from '../TodoViewState/TodoViewState.ts'
 import { renderMessage } from '../RenderMessage/RenderMessage.ts'
 import { renderTodo } from '../RenderTodo/RenderTodo.ts'
@@ -20,11 +15,8 @@ const todoSummaryNode: VirtualDomNode = {
   type: VirtualDomElements.Div,
 }
 
-export const renderTodoContent = (
-  state: Readonly<TodoViewState>,
-): TodoContent => {
-  const { error, loading, scannedFileCount, todos, truncated, workspace } =
-    state
+export const renderTodoContent = (state: Readonly<TodoViewState>): TodoContent => {
+  const { error, loading, scannedFileCount, todos, truncated, workspace } = state
   if (loading) {
     return {
       childCount: 1,
@@ -50,9 +42,7 @@ export const renderTodoContent = (
     }
   }
   const uniqueFiles = new Set(todos.map((todo) => todo.path)).size
-  const suffix = truncated
-    ? ` Scanned the first ${scannedFileCount} files.`
-    : ''
+  const suffix = truncated ? ` Scanned the first ${scannedFileCount} files.` : ''
   return {
     childCount: 2,
     dom: [

@@ -1,14 +1,6 @@
-import {
-  AriaRoles,
-  text,
-  VirtualDomElements,
-  type VirtualDomNode,
-} from '@lvce-editor/virtual-dom-worker'
+import { AriaRoles, text, VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 
-export const renderMessage = (
-  message: string,
-  role: string = AriaRoles.Status,
-): readonly VirtualDomNode[] => {
+export const renderMessage = (message: string, role: string = AriaRoles.Status): readonly VirtualDomNode[] => {
   return [
     {
       'aria-live': 'polite',

@@ -1,9 +1,4 @@
-import {
-  mergeClassNames,
-  text,
-  VirtualDomElements,
-  type VirtualDomNode,
-} from '@lvce-editor/virtual-dom-worker'
+import { mergeClassNames, text, VirtualDomElements, type VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import type { TodoItem } from '../TodoItem/TodoItem.ts'
 import { getTodoLabel } from '../GetTodoLabel/GetTodoLabel.ts'
 import { line } from '../UiStrings/UiStrings.ts'
@@ -46,10 +41,7 @@ const todoLineNode: VirtualDomNode = {
   type: VirtualDomElements.Span,
 }
 
-export const renderTodo = (
-  todo: Readonly<TodoItem>,
-  index: number,
-): readonly VirtualDomNode[] => {
+export const renderTodo = (todo: Readonly<TodoItem>, index: number): readonly VirtualDomNode[] => {
   const description = todo.text || 'No description'
   return [
     todoListItemNode,

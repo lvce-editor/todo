@@ -1,9 +1,4 @@
-import {
-  AriaRoles,
-  mergeClassNames,
-  type VirtualDomNode,
-  VirtualDomElements,
-} from '@lvce-editor/virtual-dom-worker'
+import { AriaRoles, mergeClassNames, type VirtualDomNode, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import { refreshTodos } from '../UiStrings/UiStrings.ts'
 
 const handleClick = 'handleClick'
