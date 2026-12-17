@@ -8,11 +8,7 @@
   "isolated": true,
   "contentSecurityPolicy": ["default-src 'none'", "script-src 'self'"],
   "categories": ["Other"],
-  "activation": [
-    "onView:todo.views.todos",
-    "onCommand:todo.refresh",
-    "onCommand:todo.show"
-  ],
+  "activation": ["onView:todo.views.todos", "onCommand:todo.refresh", "onCommand:todo.show"],
   "commands": [
     {
       "id": "todo.show",

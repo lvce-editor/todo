@@ -8,9 +8,7 @@ test('joins posix and windows paths', () => {
 })
 
 test('joins uri paths and encodes names', () => {
-  expect(joinPath('memfs://workspace/project', 'hello world.ts')).toBe(
-    'memfs://workspace/project/hello%20world.ts',
-  )
+  expect(joinPath('memfs://workspace/project', 'hello world.ts')).toBe('memfs://workspace/project/hello%20world.ts')
 })
 
 test('joins relative paths', () => {

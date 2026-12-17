@@ -2,9 +2,7 @@ import { expect, test } from '@jest/globals'
 import type { TodoViewState } from '../src/parts/TodoViewState/TodoViewState.ts'
 import { renderTodoView } from '../src/parts/RenderTodoView/RenderTodoView.ts'
 
-const createState = (
-  overrides: Readonly<Partial<TodoViewState>> = {},
-): TodoViewState => ({
+const createState = (overrides: Readonly<Partial<TodoViewState>> = {}): TodoViewState => ({
   error: '',
   loading: false,
   scannedFileCount: 1,
@@ -14,12 +12,8 @@ const createState = (
   ...overrides,
 })
 
-const getText = (
-  dom: readonly Readonly<Record<string, unknown>>[],
-): readonly string[] => {
-  return dom
-    .map((node) => node.text)
-    .filter((value): value is string => typeof value === 'string')
+const getText = (dom: readonly Readonly<Record<string, unknown>>[]): readonly string[] => {
+  return dom.map((node) => node.text).filter((value): value is string => typeof value === 'string')
 }
 
 test('renders loading, error, no-workspace, and empty states', () => {
@@ -28,9 +22,7 @@ test('renders loading, error, no-workspace, and empty states', () => {
   const errorDom = renderTodoView(createState({ error: 'Permission denied' }))
   expect(getText(errorDom)).toContain('Permission denied')
   const noWorkspaceDom = renderTodoView(createState({ workspace: '' }))
-  expect(getText(noWorkspaceDom)).toContain(
-    'Open a folder to find todo comments.',
-  )
+  expect(getText(noWorkspaceDom)).toContain('Open a folder to find todo comments.')
   const emptyDom = renderTodoView(createState())
   expect(getText(emptyDom)).toContain('No todo comments found.')
 })
@@ -59,9 +51,7 @@ test('renders todo items as accessible source buttons', () => {
       ],
     }),
   )
-  const todoButtons = dom.filter(
-    (node) => typeof node.name === 'string' && node.name.startsWith('todo:'),
-  )
+  const todoButtons = dom.filter((node) => typeof node.name === 'string' && node.name.startsWith('todo:'))
 
   expect(todoButtons).toHaveLength(2)
   expect(todoButtons[0]).toMatchObject({
@@ -69,16 +59,7 @@ test('renders todo items as accessible source buttons', () => {
     name: 'todo:0',
     title: 'src/a.ts:2:4',
   })
-  expect(getText(dom)).toEqual(
-    expect.arrayContaining([
-      '2 todos in 2 files.',
-      'TODO',
-      'write tests',
-      'src/a.ts',
-      'Line 2',
-      'No description',
-    ]),
-  )
+  expect(getText(dom)).toEqual(expect.arrayContaining(['2 todos in 2 files.', 'TODO', 'write tests', 'src/a.ts', 'Line 2', 'No description']))
 })
 
 test('renders the scan limit note', () => {
@@ -99,7 +80,5 @@ test('renders the scan limit note', () => {
     }),
   )
 
-  expect(getText(dom)).toContain(
-    '1 todo in 1 file. Scanned the first 10000 files.',
-  )
+  expect(getText(dom)).toContain('1 todo in 1 file. Scanned the first 10000 files.')
 })

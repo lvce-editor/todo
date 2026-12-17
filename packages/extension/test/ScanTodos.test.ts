@@ -1,25 +1,19 @@
 import type { FileSystemDirent } from '@lvce-editor/api'
 import { expect, test } from '@jest/globals'
-import {
-  isExcludedDirectory,
-  scanTodos,
-  type TodoScannerFileSystem,
-} from '../src/parts/ScanTodos/ScanTodos.ts'
+import { isExcludedDirectory, scanTodos, type TodoScannerFileSystem } from '../src/parts/ScanTodos/ScanTodos.ts'
 
 const directory = (name: string): FileSystemDirent => ({ name, type: 3 })
 const file = (name: string): FileSystemDirent => ({ name, type: 7 })
 
 const createFileSystem = (
-  directories: Readonly<Record<string, readonly FileSystemDirent[]>>,
+  directories: Readonly<Record<string, readonly FileSystemDirent[] | undefined>>,
   files: Readonly<Record<string, string>>,
   workspace = '/workspace',
 ): TodoScannerFileSystem => ({
   async getWorkspaceUri(): Promise<string> {
     return workspace
   },
-  async readDirWithFileTypes(
-    uri: string,
-  ): Promise<readonly FileSystemDirent[]> {
+  async readDirWithFileTypes(uri: string): Promise<readonly FileSystemDirent[]> {
     const entries = directories[uri]
     if (!entries) {
       throw new Error(`Missing directory: ${uri}`)
@@ -81,16 +75,7 @@ test('scans nested project files and sorts results', async () => {
 })
 
 test('excludes dependency, generated, and version control directories', async () => {
-  const excluded = [
-    '.git',
-    '.hg',
-    '.svn',
-    'node_modules',
-    'dist',
-    'build',
-    'coverage',
-    'vendor',
-  ]
+  const excluded = ['.git', '.hg', '.svn', 'node_modules', 'dist', 'build', 'coverage', 'vendor']
   const fileSystem = createFileSystem(
     {
       '/workspace': [...excluded.map(directory), directory('src')],
@@ -112,12 +97,7 @@ test('excludes dependency, generated, and version control directories', async ()
 test('skips binary, large, unreadable, and inaccessible nested files', async () => {
   const fileSystem = createFileSystem(
     {
-      '/workspace': [
-        file('binary.bin'),
-        file('large.txt'),
-        file('missing.txt'),
-        directory('unreadable'),
-      ],
+      '/workspace': [file('binary.bin'), file('large.txt'), file('missing.txt'), directory('unreadable')],
     },
     {
       '/workspace/binary.bin': '\0// TODO hidden',
@@ -145,7 +125,5 @@ test('returns an empty result when no workspace is open', async () => {
 test('reports a root directory error', async () => {
   const fileSystem = createFileSystem({}, {})
 
-  await expect(scanTodos(fileSystem)).rejects.toThrow(
-    'Missing directory: /workspace',
-  )
+  await expect(scanTodos(fileSystem)).rejects.toThrow('Missing directory: /workspace')
 })

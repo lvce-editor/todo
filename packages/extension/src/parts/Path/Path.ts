@@ -9,9 +9,7 @@ export const joinPath = (parent: string, name: string): string => {
     return new URL(encodeURIComponent(name), ensureTrailingSlash(parent)).href
   }
   const separator = parent.includes('\\') && !parent.includes('/') ? '\\' : '/'
-  return parent.endsWith(separator)
-    ? `${parent}${name}`
-    : `${parent}${separator}${name}`
+  return parent.endsWith(separator) ? `${parent}${name}` : `${parent}${separator}${name}`
 }
 
 export const joinRelativePath = (parent: string, name: string): string => {

@@ -23,8 +23,6 @@ test('refreshes a todo view instance', async () => {
     refresh: jest.fn(async () => {}),
   }
 
-  await expect(view.commands['todo.refresh'](instance as never)).resolves.toBe(
-    instance,
-  )
+  await expect(view.commands['todo.refresh'](instance as never)).resolves.toBe(instance)
   expect(instance.refresh).toHaveBeenCalled()
 })

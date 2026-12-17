@@ -1,9 +1,5 @@
 {
   "files": [],
   "include": [],
-  "references": [
-    { "path": "./packages/e2e" },
-    { "path": "./packages/extension" },
-    { "path": "./packages/build" }
-  ]
+  "references": [{ "path": "./packages/e2e" }, { "path": "./packages/extension" }, { "path": "./packages/build" }]
 }

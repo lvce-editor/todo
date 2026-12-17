@@ -13,9 +13,7 @@ test('parses common todo comment styles', () => {
     ' * TODO(owner): block comment task',
   ].join('\n')
 
-  expect(
-    parseTodoComments(content, 'src/main.ts', '/workspace/src/main.ts'),
-  ).toEqual([
+  expect(parseTodoComments(content, 'src/main.ts', '/workspace/src/main.ts')).toEqual([
     {
       column: 4,
       line: 1,

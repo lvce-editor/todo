@@ -3,22 +3,9 @@ import { createTodoWorkspaceAndShow } from './_todo.virtual-dom-view.shared.js'
 
 export const name = 'todo.virtual-dom-view.open-source'
 
-export const test: Test = async ({
-  Command,
-  Editor,
-  expect,
-  FileSystem,
-  Locator,
-  Workspace,
-}) => {
-  const content = [
-    'export const first = 1',
-    'export const second = 2',
-    '  // TODO open this task',
-  ].join('\n')
-  await createTodoWorkspaceAndShow({ Command, FileSystem, Workspace }, [
-    { content, path: 'src/main.ts' },
-  ])
+export const test: Test = async ({ Command, Editor, expect, FileSystem, Locator, Workspace }) => {
+  const content = ['export const first = 1', 'export const second = 2', '  // TODO open this task'].join('\n')
+  await createTodoWorkspaceAndShow({ Command, FileSystem, Workspace }, [{ content, path: 'src/main.ts' }])
 
   const item = Locator('.TodoItem')
   await expect(item).toBeVisible()

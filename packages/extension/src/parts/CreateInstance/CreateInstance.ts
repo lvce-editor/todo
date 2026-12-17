@@ -1,8 +1,4 @@
-import type {
-  ViewContext,
-  ViewEvent,
-  VirtualDomViewInstance,
-} from '@lvce-editor/api'
+import type { ViewContext, ViewEvent, VirtualDomViewInstance } from '@lvce-editor/api'
 import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { createInitialState } from '../CreateInitialState/CreateInitialState.ts'
 import { getErrorMessage } from '../GetErrorMessage/GetErrorMessage.ts'
@@ -35,9 +31,7 @@ const loadingTimeout = Symbol('loadingTimeout')
 const activeInstances = new Set<ActiveTodoViewInstance>()
 
 export const refreshActiveTodoViewInstances = async (): Promise<void> => {
-  await Promise.all(
-    Array.from(activeInstances, async (instance) => instance.refresh()),
-  )
+  await Promise.all(Array.from(activeInstances, async (instance) => instance.refresh()))
 }
 
 interface CreateInstanceOptions {
@@ -107,10 +101,10 @@ export const createInstanceWithDependencies = ({
       }
       const index = Math.trunc(Number(name.slice('todo:'.length)))
       const { todos } = state
-      const todo = todos[index]
-      if (!todo) {
+      if (!Number.isSafeInteger(index) || index < 0 || index >= todos.length) {
         return
       }
+      const todo = todos[index]
       await dependencies.openTodo(todo)
     },
     async handleEvent(event: Readonly<ViewEvent>): Promise<void> {
@@ -133,5 +127,4 @@ export const createInstanceWithDependencies = ({
   return instance
 }
 
-export const createInstance = (context?: ViewContext): ActiveTodoViewInstance =>
-  createInstanceWithDependencies({ context })
+export const createInstance = (context?: ViewContext): ActiveTodoViewInstance => createInstanceWithDependencies({ context })

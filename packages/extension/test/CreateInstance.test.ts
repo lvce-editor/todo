@@ -1,9 +1,5 @@
 import { expect, jest, test } from '@jest/globals'
-import {
-  AriaRoles,
-  mergeClassNames,
-  VirtualDomElements,
-} from '@lvce-editor/virtual-dom-worker'
+import { AriaRoles, mergeClassNames, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import {
   createInstanceWithDependencies,
   refreshActiveTodoViewInstances,
@@ -28,9 +24,7 @@ const scanResult = {
   workspace: '/workspace',
 }
 
-const createDependencies = (
-  overrides: Partial<TodoInstanceDependencies> = {},
-): TodoInstanceDependencies => ({
+const createDependencies = (overrides: Partial<TodoInstanceDependencies> = {}): TodoInstanceDependencies => ({
   openTodo: jest.fn(async () => {}),
   scanTodos: jest.fn(async () => scanResult),
   ...overrides,
@@ -59,10 +53,7 @@ test('loads, renders, refreshes, and opens todos', async () => {
   expect(dependencies.scanTodos).toHaveBeenCalled()
   expect(dependencies.openTodo).toHaveBeenCalledWith(todo)
   expect(instance.render()).toEqual(
-    expect.arrayContaining([
-      expect.objectContaining({ className: 'TodoView' }),
-      expect.objectContaining({ name: 'todo:0' }),
-    ]),
+    expect.arrayContaining([expect.objectContaining({ className: 'TodoView' }), expect.objectContaining({ name: 'todo:0' })]),
   )
   expect(instance.getContext()).toEqual({
     'todo.todosFocus': true,
@@ -97,8 +88,7 @@ test('loads, renders, refreshes, and opens todos', async () => {
 test('keeps results visible when a refresh finishes within 500ms', async () => {
   jest.useFakeTimers()
   try {
-    const { promise: pendingScan, resolve: resolveScan } =
-      Promise.withResolvers<typeof scanResult>()
+    const { promise: pendingScan, resolve: resolveScan } = Promise.withResolvers<typeof scanResult>()
     const scanTodos = jest.fn(async () => scanResult)
     const requestRerender = jest.fn(async () => {})
     const instance = createInstanceWithDependencies({
@@ -118,18 +108,14 @@ test('keeps results visible when a refresh finishes within 500ms', async () => {
     await jest.advanceTimersByTimeAsync(499)
 
     expect(requestRerender).not.toHaveBeenCalled()
-    expect(instance.render()).toEqual(
-      expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]),
-    )
+    expect(instance.render()).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
 
     resolveScan(scanResult)
     await refreshPromise
     await jest.advanceTimersByTimeAsync(1)
 
     expect(requestRerender).toHaveBeenCalledTimes(1)
-    expect(instance.render()).toEqual(
-      expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]),
-    )
+    expect(instance.render()).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
     instance.dispose?.()
   } finally {
     jest.useRealTimers()
@@ -139,8 +125,7 @@ test('keeps results visible when a refresh finishes within 500ms', async () => {
 test('renders loading when a refresh takes at least 500ms', async () => {
   jest.useFakeTimers()
   try {
-    const { promise: pendingScan, resolve: resolveScan } =
-      Promise.withResolvers<typeof scanResult>()
+    const { promise: pendingScan, resolve: resolveScan } = Promise.withResolvers<typeof scanResult>()
     const scanTodos = jest.fn(async () => scanResult)
     const requestRerender = jest.fn(async () => {})
     const instance = createInstanceWithDependencies({
@@ -160,9 +145,7 @@ test('renders loading when a refresh takes at least 500ms', async () => {
     await jest.advanceTimersByTimeAsync(499)
 
     expect(requestRerender).not.toHaveBeenCalled()
-    expect(instance.render()).toEqual(
-      expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]),
-    )
+    expect(instance.render()).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
 
     await jest.advanceTimersByTimeAsync(1)
 
@@ -179,9 +162,7 @@ test('renders loading when a refresh takes at least 500ms', async () => {
     await refreshPromise
 
     expect(requestRerender).toHaveBeenCalledTimes(2)
-    expect(instance.render()).toEqual(
-      expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]),
-    )
+    expect(instance.render()).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
     instance.dispose?.()
   } finally {
     jest.useRealTimers()

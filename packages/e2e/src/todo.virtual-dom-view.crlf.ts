@@ -3,13 +3,7 @@ import { createTodoWorkspaceAndShow } from './_todo.virtual-dom-view.shared.js'
 
 export const name = 'todo.virtual-dom-view.crlf'
 
-export const test: Test = async ({
-  Command,
-  expect,
-  FileSystem,
-  Locator,
-  Workspace,
-}) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Workspace }) => {
   await createTodoWorkspaceAndShow({ Command, FileSystem, Workspace }, [
     {
       content: 'const first = 1\r\nconst second = 2\r\n// BUG fix crlf',

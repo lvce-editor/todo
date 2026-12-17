@@ -51,11 +51,7 @@ const findMarker = (line: string, marker: string): CommentStart | undefined => {
   let index = lowerLine.indexOf(lowerMarker)
   while (index !== -1) {
     const prefix = line.slice(0, index)
-    if (
-      isMarkerBoundary(line, index) &&
-      !isInsideQuotedString(line, index) &&
-      (!isLineStartMarker(marker) || prefix.trim() === '')
-    ) {
+    if (isMarkerBoundary(line, index) && !isInsideQuotedString(line, index) && (!isLineStartMarker(marker) || prefix.trim() === '')) {
       return { contentStart: index + marker.length }
     }
     index = lowerLine.indexOf(lowerMarker, index + marker.length)
@@ -68,18 +64,12 @@ const isMarkdown = (path: string): boolean => {
   return markdownExtensions.some((extension) => lowerPath.endsWith(extension))
 }
 
-const findCommentStart = (
-  line: string,
-  path: string,
-): CommentStart | undefined => {
+const findCommentStart = (line: string, path: string): CommentStart | undefined => {
   let result: CommentStart | undefined
   const markers = isMarkdown(path) ? ['<!--'] : commentMarkers
   for (const marker of markers) {
     const candidate = findMarker(line, marker)
-    if (
-      candidate &&
-      (!result || candidate.contentStart < result.contentStart)
-    ) {
+    if (candidate && (!result || candidate.contentStart < result.contentStart)) {
       result = candidate
     }
   }
@@ -105,11 +95,7 @@ const removeTrailingComment = (value: string): string => {
   return trimmed
 }
 
-export const parseTodoComments = (
-  content: string,
-  path: string,
-  uri: string,
-): readonly TodoItem[] => {
+export const parseTodoComments = (content: string, path: string, uri: string): readonly TodoItem[] => {
   const todos: TodoItem[] = []
   const lines = content.split(newLinePattern)
   for (let index = 0; index < lines.length; index++) {
@@ -129,9 +115,7 @@ export const parseTodoComments = (
     const tagIndex = commentStart.contentStart + leadingWhitespace
     const afterTag = trimmedComment.slice(rawTag.length).trimStart()
     const withoutOwner = removeOwner(afterTag).trimStart()
-    const description = withoutOwner.startsWith(':')
-      ? withoutOwner.slice(1)
-      : withoutOwner
+    const description = withoutOwner.startsWith(':') ? withoutOwner.slice(1) : withoutOwner
     todos.push({
       column: tagIndex + 1,
       line: index + 1,

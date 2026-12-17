@@ -3,17 +3,8 @@ import { createTodoWorkspaceAndShow } from './_todo.virtual-dom-view.shared.js'
 
 export const name = 'todo.virtual-dom-view.refresh-removes-todo'
 
-export const test: Test = async ({
-  Command,
-  expect,
-  FileSystem,
-  Locator,
-  Workspace,
-}) => {
-  const tmpDir = await createTodoWorkspaceAndShow(
-    { Command, FileSystem, Workspace },
-    [{ content: '// TODO remove after refresh', path: 'main.ts' }],
-  )
+export const test: Test = async ({ Command, expect, FileSystem, Locator, Workspace }) => {
+  const tmpDir = await createTodoWorkspaceAndShow({ Command, FileSystem, Workspace }, [{ content: '// TODO remove after refresh', path: 'main.ts' }])
   const todoItem = Locator('.TodoItem')
   await expect(todoItem).toHaveCount(1)
 
