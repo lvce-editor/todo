@@ -90,10 +90,10 @@ const scanFiles = async (fileSystem: Readonly<TodoScannerFileSystem>, files: rea
   const scanNext = async (): Promise<void> => {
     const index = nextIndex
     nextIndex++
-    const file = files[index]
-    if (!file) {
+    if (index >= files.length) {
       return
     }
+    const file = files[index]
     try {
       const content = await fileSystem.readFile(file.uri)
       if (content.length <= maximumFileCharacters && !content.includes('\0')) {

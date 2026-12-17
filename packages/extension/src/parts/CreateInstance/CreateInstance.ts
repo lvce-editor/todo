@@ -101,10 +101,10 @@ export const createInstanceWithDependencies = ({
       }
       const index = Math.trunc(Number(name.slice('todo:'.length)))
       const { todos } = state
-      const todo = todos[index]
-      if (!todo) {
+      if (!Number.isSafeInteger(index) || index < 0 || index >= todos.length) {
         return
       }
+      const todo = todos[index]
       await dependencies.openTodo(todo)
     },
     async handleEvent(event: Readonly<ViewEvent>): Promise<void> {

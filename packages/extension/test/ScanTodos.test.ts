@@ -6,7 +6,7 @@ const directory = (name: string): FileSystemDirent => ({ name, type: 3 })
 const file = (name: string): FileSystemDirent => ({ name, type: 7 })
 
 const createFileSystem = (
-  directories: Readonly<Record<string, readonly FileSystemDirent[]>>,
+  directories: Readonly<Record<string, readonly FileSystemDirent[] | undefined>>,
   files: Readonly<Record<string, string>>,
   workspace = '/workspace',
 ): TodoScannerFileSystem => ({
