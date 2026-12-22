@@ -59,7 +59,7 @@ test('renders todo items as accessible source buttons', () => {
     name: 'todo:0',
     title: 'src/a.ts:2:4',
   })
-  expect(getText(dom)).toEqual(expect.arrayContaining(['2 todos in 2 files.', 'TODO', 'write tests', 'src/a.ts', 'Line 2', 'No description']))
+  expect(getText(dom)).toStrictEqual(expect.arrayContaining(['2 todos in 2 files.', 'TODO', 'write tests', 'src/a.ts', 'Line 2', 'No description']))
 })
 
 test('renders the scan limit note', () => {

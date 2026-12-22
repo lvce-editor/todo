@@ -41,7 +41,7 @@ test('scans nested project files and sorts results', async () => {
     },
   )
 
-  await expect(scanTodos(fileSystem)).resolves.toEqual({
+  await expect(scanTodos(fileSystem)).resolves.toStrictEqual({
     scannedFileCount: 3,
     todos: [
       {
@@ -114,7 +114,7 @@ test('skips binary, large, unreadable, and inaccessible nested files', async () 
 test('returns an empty result when no workspace is open', async () => {
   const fileSystem = createFileSystem({}, {}, '')
 
-  await expect(scanTodos(fileSystem)).resolves.toEqual({
+  await expect(scanTodos(fileSystem)).resolves.toStrictEqual({
     scannedFileCount: 0,
     todos: [],
     truncated: false,

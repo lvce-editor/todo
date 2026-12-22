@@ -10,7 +10,7 @@ test('defines the todo virtual dom view and refresh command', () => {
     title: 'Todo',
   })
   expect(view.commands['todo.refresh']).toBeDefined()
-  expect(view.eventListeners).toEqual([
+  expect(view.eventListeners).toStrictEqual([
     {
       name: 'handleClick',
       params: ['handleClick', 'event.currentTarget.name'],

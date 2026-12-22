@@ -13,7 +13,7 @@ test('parses common todo comment styles', () => {
     ' * TODO(owner): block comment task',
   ].join('\n')
 
-  expect(parseTodoComments(content, 'src/main.ts', '/workspace/src/main.ts')).toEqual([
+  expect(parseTodoComments(content, 'src/main.ts', '/workspace/src/main.ts')).toStrictEqual([
     {
       column: 4,
       line: 1,
@@ -94,13 +94,13 @@ test('does not parse tags without a comment marker', () => {
     '',
   ].join('\n')
 
-  expect(parseTodoComments(content, 'a.ts', '/a.ts')).toEqual([])
+  expect(parseTodoComments(content, 'a.ts', '/a.ts')).toStrictEqual([])
 })
 
 test('parses a comment after a quoted string with an escaped quote', () => {
   const content = 'const value = "don\\"t"; // TODO valid comment'
 
-  expect(parseTodoComments(content, 'a.ts', '/a.ts')).toEqual([
+  expect(parseTodoComments(content, 'a.ts', '/a.ts')).toStrictEqual([
     {
       column: 28,
       line: 1,
@@ -115,7 +115,7 @@ test('parses a comment after a quoted string with an escaped quote', () => {
 test('only parses html todo comments in markdown', () => {
   const content = ['# TODO heading', '<!-- TODO actual comment -->'].join('\n')
 
-  expect(parseTodoComments(content, 'README.md', '/README.md')).toEqual([
+  expect(parseTodoComments(content, 'README.md', '/README.md')).toStrictEqual([
     {
       column: 6,
       line: 2,
@@ -128,7 +128,7 @@ test('only parses html todo comments in markdown', () => {
 })
 
 test('parses an empty todo description', () => {
-  expect(parseTodoComments('// TODO', 'a.ts', '/a.ts')).toEqual([
+  expect(parseTodoComments('// TODO', 'a.ts', '/a.ts')).toStrictEqual([
     {
       column: 4,
       line: 1,
@@ -141,7 +141,7 @@ test('parses an empty todo description', () => {
 })
 
 test('keeps an unfinished owner suffix as the description', () => {
-  expect(parseTodoComments('// TODO(owner', 'a.ts', '/a.ts')).toEqual([
+  expect(parseTodoComments('// TODO(owner', 'a.ts', '/a.ts')).toStrictEqual([
     {
       column: 4,
       line: 1,
