@@ -52,13 +52,13 @@ test('loads, renders, refreshes, and opens todos', async () => {
 
   expect(dependencies.scanTodos).toHaveBeenCalled()
   expect(dependencies.openTodo).toHaveBeenCalledWith(todo)
-  expect(instance.render()).toEqual(
+  expect(instance.render()).toStrictEqual(
     expect.arrayContaining([expect.objectContaining({ className: 'TodoView' }), expect.objectContaining({ name: 'todo:0' })]),
   )
-  expect(instance.getContext()).toEqual({
+  expect(instance.getContext()).toStrictEqual({
     'todo.todosFocus': true,
   })
-  expect(instance.renderActionsDom()).toEqual([
+  expect(instance.renderActionsDom()).toStrictEqual([
     {
       childCount: 1,
       className: 'Actions',
@@ -108,14 +108,14 @@ test('keeps results visible when a refresh finishes within 500ms', async () => {
     await jest.advanceTimersByTimeAsync(499)
 
     expect(requestRerender).not.toHaveBeenCalled()
-    expect(instance.render()).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
+    expect(instance.render()).toStrictEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
 
     resolveScan(scanResult)
     await refreshPromise
     await jest.advanceTimersByTimeAsync(1)
 
     expect(requestRerender).toHaveBeenCalledTimes(1)
-    expect(instance.render()).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
+    expect(instance.render()).toStrictEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
     instance.dispose?.()
   } finally {
     jest.useRealTimers()
@@ -145,12 +145,12 @@ test('renders loading when a refresh takes at least 500ms', async () => {
     await jest.advanceTimersByTimeAsync(499)
 
     expect(requestRerender).not.toHaveBeenCalled()
-    expect(instance.render()).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
+    expect(instance.render()).toStrictEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
 
     await jest.advanceTimersByTimeAsync(1)
 
     expect(requestRerender).toHaveBeenCalledTimes(1)
-    expect(instance.render()).toEqual(
+    expect(instance.render()).toStrictEqual(
       expect.arrayContaining([
         expect.objectContaining({
           text: 'Scanning workspace for todo comments…',
@@ -162,7 +162,7 @@ test('renders loading when a refresh takes at least 500ms', async () => {
     await refreshPromise
 
     expect(requestRerender).toHaveBeenCalledTimes(2)
-    expect(instance.render()).toEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
+    expect(instance.render()).toStrictEqual(expect.arrayContaining([expect.objectContaining({ name: 'todo:0' })]))
     instance.dispose?.()
   } finally {
     jest.useRealTimers()
@@ -204,7 +204,7 @@ test('renders scan errors', async () => {
 
   await instance.refresh()
 
-  expect(instance.render()).toEqual(
+  expect(instance.render()).toStrictEqual(
     expect.arrayContaining([
       expect.objectContaining({
         text: 'Unable to scan todo comments: Access denied',
